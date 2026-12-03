@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe ejecutivo | Riesgo de morosidad</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #123047;
+      --blue: #28789b;
+      --gold: #c59c48;
+      --ink: #17212b;
+      --muted: #526170;
+      --line: #d7e0e6;
+      --pale: #eef4f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8edf0;
+      color: var(--ink);
+      font: 10pt/1.42 "Segoe UI", Arial, sans-serif;
+    }
+    .page {
+      position: relative;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 12mm auto;
+      padding: 17mm 18mm 18mm;
+      background: white;
+      box-shadow: 0 2mm 8mm #10283a20;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22mm;
+      background: linear-gradient(155deg, #10293f 0%, #1c4962 70%, #16364d 100%);
+      color: white;
+    }
+    .cover .brand { color: #e7c879; font-size: 11pt; letter-spacing: .14em; text-transform: uppercase; }
+    .cover h1 { max-width: 145mm; margin: 0; color: white; font-size: 31pt; line-height: 1.12; }
+    .cover h2 { margin: 0 0 5mm; color: #e7c879; font-size: 15pt; font-weight: 500; }
+    .cover .subtitle { max-width: 150mm; color: #e1ebf0; font-size: 13pt; }
+    .cover .meta { border-top: 1px solid #e7c879; padding-top: 7mm; color: #e1ebf0; }
+    .cover .meta p { margin: 1.5mm 0; }
+    .eyebrow { color: var(--blue); font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 1mm 0 5mm; color: var(--navy); font-size: 22pt; line-height: 1.12; }
+    h2 { margin: 6mm 0 2mm; color: var(--navy); font-size: 13pt; }
+    h3 { margin: 4mm 0 1.5mm; color: var(--navy); font-size: 10.5pt; }
+    p { margin: 0 0 2.5mm; }
+    ul, ol { margin: 1mm 0 3mm; padding-left: 5mm; }
+    li { margin: 0 0 1.2mm; }
+    .lead { color: var(--muted); font-size: 12pt; }
+    .rule { height: 1mm; width: 24mm; margin: 4mm 0 5mm; background: var(--gold); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .card { padding: 4mm; border: 1px solid var(--line); border-radius: 2mm; }
+    .card h3 { margin-top: 0; }
+    .callout { margin: 3mm 0; padding: 3mm 4mm; border-left: 1.2mm solid var(--blue); background: var(--pale); }
+    .callout strong { color: var(--navy); }
+    .small { color: var(--muted); font-size: 8.5pt; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 3mm 0 4mm; }
+    .kpi { padding: 3mm; background: var(--pale); border-top: 1mm solid var(--blue); }
+    .kpi b { display: block; color: var(--navy); font-size: 18pt; line-height: 1.1; }
+    .kpi span { color: var(--muted); font-size: 8pt; }
+    table { width: 100%; margin: 2mm 0 3mm; border-collapse: collapse; font-size: 8.5pt; }
+    th { background: var(--navy); color: white; text-align: left; }
+    th, td { padding: 2mm 2.2mm; border: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: #f7f9fa; }
+    .bar-row { display: grid; grid-template-columns: 30mm 1fr 22mm; gap: 2mm; align-items: center; margin: 2mm 0; font-size: 8.5pt; }
+    .bar-track { height: 5mm; background: #e4edf1; }
+    .bar-fill { height: 100%; background: var(--blue); }
+    .bar-fill.gold { background: var(--gold); }
+    .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; max-width: 75mm; margin: 2mm auto; text-align: center; }
+    .matrix div { padding: 3mm; background: var(--pale); }
+    .matrix .head { background: var(--navy); color: white; font-size: 8pt; }
+    .matrix b { display: block; font-size: 16pt; }
+    .footer { position: absolute; right: 18mm; bottom: 8mm; left: 18mm; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 2mm; color: var(--muted); font-size: 7.5pt; }
+    .appendix { background: #fbfcfd; }
+    .pending { color: #714d00; background: #fff5d8; border-left-color: var(--gold); }
+    .nowrap { white-space: nowrap; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: white; }
+      .page { width: 210mm; height: 297mm; min-height: 0; margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="brand">Universidad San Sebastián · Introducción a la Ciencia de Datos</div>
+    <div>
+      <h2>Solemne III · Grupo 1</h2>
+      <h1>Predicción de morosidad en tarjetas de crédito</h1>
+      <div class="rule"></div>
+      <p class="subtitle">Informe ejecutivo y propuesta de aplicación · metodología CRISP-DM</p>
+    </div>
+    <div class="meta">
+      <p><strong>Usuario:</strong> Jefe de Riesgo Crediticio</p>
+      <p><strong>Decisión:</strong> priorizar clientes para una campaña preventiva de renegociación.</p>
+      <p><strong>Datos:</strong> Default of Credit Card Clients · UCI ID 350 · Taiwán, 2005</p>
+      <p><strong>Integrantes (orden alfabético por apellido):</strong> Benjamín González · Luis Herrera · Rodrigo Manriquez</p>
+      <p><strong>Fecha:</strong> 3 de diciembre de 2026</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">01 · Problema y datos</div>
+    <h1>Una alerta temprana para priorizar la gestión</h1>
+    <p class="lead">No se busca automatizar una decisión crediticia: el modelo ordena una cartera para que el equipo de riesgo evalúe contactos preventivos.</p>
+    <div class="rule"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Problema de negocio</h3>
+        <p>Predecir si un titular caerá en default el mes siguiente, usando el cupo, información demográfica no sensible e historial de pago de seis meses.</p>
+        <p><strong>Criterio definido antes del modelado:</strong> Recall de la clase default ≥ 0,65 en la prueba reservada.</p>
+        <p>Un falso negativo puede dejar sin intervención un caso de impago; un falso positivo consume capacidad de contacto. Por eso se prioriza sensibilidad, mostrando también precisión.</p>
+      </div>
+      <div class="card">
+        <h3>Fuente y muestra</h3>
+        <p>30.000 registros de clientes anonimizados de una entidad financiera de Taiwán, observados entre abril y septiembre de 2005. La etiqueta indica default del mes siguiente.</p>
+        <p>Se toma una muestra estratificada del 80 % (24.000 filas) con semilla del grupo = 1. La proporción de default del conjunto completo es 22,12 %.</p>
+        <p><strong>Variables:</strong> 23 predictores originales más la etiqueta; se excluye el identificador y también género.</p>
+      </div>
+    </div>
+
+    <h2>Calidad e interpretación exploratoria</h2>
+    <table>
+      <thead><tr><th>Hallazgo</th><th>Evidencia y lectura</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>Valores faltantes</td><td>0 % según la revisión del conjunto completo.</td><td>No se requiere imputación.</td></tr>
+        <tr><td>Duplicados</td><td>35 filas duplicadas en los datos completos sin ID; 58 perfiles predictivos repetidos al excluir género.</td><td>Eliminar duplicados por predictores antes de separar train/test.</td></tr>
+        <tr><td>Desbalance</td><td>18.691 cumplen pago y 5.309 caen en default (22,12 %).</td><td>Accuracy no basta; se usa Recall/F1 y ponderación de clases.</td></tr>
+        <tr><td>Montos extremos</td><td>Entre 8,01 % y 9,96 % de valores IQR fuera de rango en facturas y pagos.</td><td>Se conservan: representan clientes reales de alto consumo.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Señal exploratoria:</strong> la tasa de default crece marcadamente con los meses de atraso reciente (`PAY_0`). Las categorías de atraso muy alto tienen pocos casos y son inestables. La mediana del cupo es menor entre quienes incumplen (90.000 NT$ frente a 150.000 NT$).</div>
+    <p class="small">Evidencia detallada y gráficos exploratorios: cuaderno, sección 2, celdas 4–16. Fuente: UCI Machine Learning Repository, dataset 350.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable · 1/5</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">02 · Preparación y modelado</div>
+    <h1>Validación separada y transformaciones reproducibles</h1>
+    <p class="lead">La partición de prueba se preserva para medir generalización; los ajustes se deciden solo con entrenamiento.</p>
+    <div class="rule"></div>
+
+    <h2>Preparación</h2>
+    <ol>
+      <li>Se agrupan códigos no documentados de `EDUCATION` y `MARRIAGE` como “Otros”; se excluyen `ID` y `SEX` por falta de valor predictivo y por riesgo de uso discriminatorio.</li>
+      <li>Se eliminan duplicados según las variables predictoras <strong>antes</strong> de la división 70/30 estratificada por `Y` (`random_state=1`). El conjunto de prueba contiene 7.183 filas.</li>
+      <li>Se estandarizan variables numéricas y se codifican categorías con one-hot dentro de un `Pipeline`, ajustado solo en train y dentro de cada fold.</li>
+      <li>PCA necesita 8 componentes de 20 para explicar al menos 80 % de varianza; no se incorpora al modelo porque no mejora la comparación y reduce interpretabilidad.</li>
+    </ol>
+
+    <h2>Variables derivadas y evidencia de aporte</h2>
+    <table>
+      <thead><tr><th>Variable</th><th>Definición</th><th>Resultado en CV de entrenamiento</th></tr></thead>
+      <tbody>
+        <tr><td>`UTIL_CUPO`</td><td>Factura reciente / cupo, acotado a [0, 2].</td><td rowspan="3">Random Forest: Recall 0,622 → 0,626; F1 0,534 → 0,534. Regresión logística: Recall 0,651 → 0,582; F1 0,472 → 0,523.</td></tr>
+        <tr><td>`RATIO_PAGO`</td><td>Pagos acumulados / facturas positivas acumuladas, acotado a [0, 5].</td></tr>
+        <tr><td>`MESES_ATRASO`</td><td>Número de los seis meses con atraso (`PAY_x > 0`).</td></tr>
+      </tbody>
+    </table>
+    <p>El efecto total es modesto; `MESES_ATRASO` es la característica derivada más útil. Se mantienen las tres para la comparación y su evaluación queda documentada en el cuaderno.</p>
+
+    <h2>Diseño de modelado</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Alternativas comparadas</h3>
+        <ul>
+          <li>Línea base: árbol de decisión, profundidad 3.</li>
+          <li>Regresión logística balanceada, `C` ∈ {0,01; 0,1; 1; 10}.</li>
+          <li>Random Forest balanceado: 200 árboles; `max_depth` ∈ {6, 10, 14}; `min_samples_leaf` ∈ {10, 30, 60}.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Selección y prevención de fuga</h3>
+        <p>Validación cruzada estratificada de 5 folds en entrenamiento; GridSearchCV selecciona por F1. El umbral se elige con predicciones out-of-fold, nunca con la prueba.</p>
+        <p>La verificación del cuaderno encuentra cero duplicados exactos entre train y test.</p>
+      </div>
+    </div>
+    <p class="small">Evidencia: cuaderno, secciones 3–4 y celdas 18–38. La conversación histórica que originó las variables no estaba disponible; no se reconstruye.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable · 2/5</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">03 · Evaluación técnica</div>
+    <h1>El umbral operativo supera el criterio, con falsos positivos relevantes</h1>
+    <p class="lead">Los resultados se calculan sobre la prueba reservada; el umbral operativo fue elegido solo con entrenamiento.</p>
+    <div class="rule"></div>
+
+    <div class="kpis">
+      <div class="kpi"><b>0,691</b><span>Recall default · criterio ≥ 0,65</span></div>
+      <div class="kpi"><b>0,428</b><span>Precisión default</span></div>
+      <div class="kpi"><b>0,528</b><span>F1 default</span></div>
+      <div class="kpi"><b>0,784</b><span>ROC-AUC</span></div>
+    </div>
+    <p><strong>Modelo elegido:</strong> Random Forest (`max_depth=14`, `min_samples_leaf=10`, 200 árboles, `class_weight='balanced'`). En CV de entrenamiento obtiene el mejor F1 (0,539 frente a 0,523 de logística y 0,511 de la línea base).</p>
+
+    <h2>Comparación en prueba al umbral común 0,50</h2>
+    <table>
+      <thead><tr><th>Modelo</th><th>Recall</th><th>Precisión</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+      <tbody>
+        <tr><td>Árbol (línea base)</td><td>0,655</td><td>0,431</td><td>0,520</td><td>0,766</td></tr>
+        <tr><td>Regresión logística</td><td>0,596</td><td>0,474</td><td>0,528</td><td>0,758</td></tr>
+        <tr><td>Random Forest</td><td>0,624</td><td>0,484</td><td>0,545</td><td>0,784</td></tr>
+      </tbody>
+    </table>
+    <p>El modelo final mantiene Random Forest y mueve el umbral a <strong>0,4401</strong>, seleccionado para apuntar a Recall ≥ 0,67 en out-of-fold. En prueba, Recall sube a 0,691 y F1 baja a 0,528: el criterio se cumple, pero la mejora de Recall frente a la línea base es modesta.</p>
+
+    <h2>Resultado al umbral operativo (7.183 clientes)</h2>
+    <div class="matrix">
+      <div class="head">Real 0 · predice 0</div><div class="head">Real 0 · predice 1</div>
+      <div><b>4.130</b>verdaderos negativos</div><div><b>1.467</b>falsos positivos</div>
+      <div class="head">Real 1 · predice 0</div><div class="head">Real 1 · predice 1</div>
+      <div><b>490</b>falsos negativos</div><div><b>1.096</b>verdaderos positivos</div>
+    </div>
+    <div class="callout"><strong>Lectura operativa:</strong> se detecta el 69,1 % de los defaults; entre las alertas, 42,8 % cae realmente en default, frente a una tasa base de 22,1 %. Unas 57 de cada 100 alertas son falsos positivos, por lo que hay que medir capacidad y costo de contacto.</div>
+    <p class="small">Evidencia: `artefactos/metricas.json`, `artefactos/test_predicciones.csv` y cuaderno, secciones 5–6. Métricas recalculadas desde el artefacto reservado.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable · 3/5</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">04 · Evaluación del problema</div>
+    <h1>Una señal útil para priorizar, no para sancionar automáticamente</h1>
+    <p class="lead">La salida debe apoyar una decisión humana y una intervención de bajo riesgo para el cliente.</p>
+    <div class="rule"></div>
+
+    <h2>Hallazgo y decisión informada</h2>
+    <div class="callout"><strong>Hallazgo:</strong> el atraso de pago reciente (`PAY_0`) es la señal más fuerte del default; la persistencia del atraso (`MESES_ATRASO`) aporta información adicional. La precisión de las alertas es 1,9 veces la tasa base de default en la prueba (42,8 % frente a 22,1 %).</div>
+    <table>
+      <thead><tr><th>Elemento</th><th>Propuesta</th></tr></thead>
+      <tbody>
+        <tr><td>Responsable</td><td>Jefe de Riesgo Crediticio.</td></tr>
+        <tr><td>Decisión</td><td>Qué clientes invitar a una campaña preventiva de contacto y renegociación antes del próximo cierre.</td></tr>
+        <tr><td>Acción inicial</td><td>Priorizar una muestra de clientes alertados para contacto de apoyo; no reducir cupos ni denegar servicios automáticamente por el puntaje.</td></tr>
+        <tr><td>Prueba antes de escalar</td><td>Piloto con grupo de control para estimar si la campaña reduce el impago y si su costo operativo es aceptable.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Límites que condicionan el uso</h2>
+    <ul>
+      <li><strong>Antigüedad y contexto:</strong> una sola institución de Taiwán y datos de 2005. La distribución y las políticas actuales pueden ser distintas; es indispensable validar con datos recientes.</li>
+      <li><strong>Falsas alarmas:</strong> precisión 0,428; más de la mitad de los clientes marcados no caerían en default. Deben medirse costo, capacidad y experiencia del cliente.</li>
+      <li><strong>Generalización:</strong> no hay validación temporal. Una partición aleatoria no prueba desempeño en meses futuros.</li>
+      <li><strong>Equidad:</strong> se excluyó género, pero edad, educación y estado civil pueden funcionar como proxies. No se hizo auditoría por subgrupo.</li>
+      <li><strong>Margen del criterio:</strong> Recall 0,691 se mide con 1.586 defaults; el margen sobre 0,65 no es amplio (error de muestreo aproximado ±0,023).</li>
+    </ul>
+
+    <h2>Información adicional necesaria</h2>
+    <p>Antes de aplicar: datos actuales del banco, estabilidad por segmento y periodo, costos de falsos positivos/falsos negativos, auditoría de equidad, revisión legal y resultado del piloto controlado. Sin ello, el modelo es evidencia académica, no una política de crédito lista para producción.</p>
+    <p class="small">Evidencia: cuaderno, secciones 6–7; matriz de confusión y tasas por `PAY_0` en celdas citadas allí.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable · 4/5</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">05 · Dashboard y despliegue</div>
+    <h1>Exploración interactiva y flujo de nuevos registros</h1>
+    <p class="lead">La aplicación comunica desempeño y permite ensayar cómo cambia la priorización según umbral y características de cartera.</p>
+    <div class="rule"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Controles de exploración</h3>
+        <ol>
+          <li>Umbral de probabilidad para marcar clientes.</li>
+          <li>Estado de pago reciente (`PAY_0`).</li>
+          <li>Rango de cupo (`LIMIT_BAL`).</li>
+        </ol>
+        <p>Recall, precisión, F1, ROC-AUC, matriz de confusión y gráficos se recalculan para la selección visible. El texto de hallazgo también usa esa selección.</p>
+      </div>
+      <div class="card">
+        <h3>Evaluar clientes</h3>
+        <p>El formulario permite ingresar un cliente; la carga CSV procesa varias filas y ofrece una plantilla. Se validan columnas obligatorias, datos numéricos y rangos categóricos antes de predecir.</p>
+        <p>Las variables derivadas se calculan con la misma función `crear_variables` usada por el cuaderno.</p>
+      </div>
+    </div>
+
+    <h2>Verificación local</h2>
+    <table>
+      <thead><tr><th>Comprobación</th><th>Resultado en este entorno</th></tr></thead>
+      <tbody>
+        <tr><td>Sintaxis de `app.py` y `features.py`</td><td>Compilación Python sin errores.</td></tr>
+        <tr><td>Inicio del dashboard</td><td>Streamlit inició y respondió HTTP 200 en localhost.</td></tr>
+        <tr><td>Modelo serializado</td><td>Carga y predicción disponibles; el entorno de revisión usa scikit-learn 1.8.0, distinto del 1.9.1 con que se serializó. La versión fijada en dependencias debe respetarse al reinstalar.</td></tr>
+        <tr><td>Publicación pública / presentación grabada</td><td>No hay URL ni video en los archivos recibidos. Requiere publicación y coordinación del grupo.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Reproducibilidad y siguientes pasos</h2>
+    <ol>
+      <li>Instalar `requirements.txt` en un entorno limpio de Python.</li>
+      <li>Ejecutar el dashboard con `python -m streamlit run app.py`.</li>
+      <li>Para regenerar artefactos, ejecutar el cuaderno completo con conexión a UCI y conservar la misma versión de scikit-learn.</li>
+      <li>Publicar la app, probar su URL sin credenciales y añadirla al informe; grabar una demostración que muestre pregunta, método, hallazgo, utilidad y límites.</li>
+    </ol>
+    <p class="small">Referencias: UCI Machine Learning Repository, <em>Default of Credit Card Clients</em>, ID 350; Yeh, I.-C. &amp; Lien, C.-H. (2009), <em>Expert Systems with Applications</em>, 36(2), 2473–2480. Material técnico: `README.md`, `app.py`, cuaderno y artefactos incluidos en la carpeta.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable · 5/5</span></div>
+  </section>
+
+  <section class="page appendix">
+    <div class="eyebrow">Anexo A · Declaración de uso de IA y revisión</div>
+    <h1>Uso transparente de IA</h1>
+    <p>Se usó Copilot SDK en VS Code el 3 de diciembre de 2026 para revisar el proyecto y proponer mejoras verificables. La revisión completa, el prompt, la respuesta de tres párrafos y la tabla de decisiones están en la sección 8 del cuaderno.</p>
+    <div class="callout"><strong>Alcance de la evidencia:</strong> el cuaderno atribuye la propuesta histórica de `UTIL_CUPO`, `RATIO_PAGO` y `MESES_ATRASO` a Claude, pero los archivos disponibles no contienen la consulta original. No se reconstruye un prompt ni una respuesta como si fueran históricos. El cuaderno compara el aporte de esas variables en validación cruzada.</div>
+    <h2>Observaciones aplicadas en esta revisión</h2>
+    <ol>
+      <li>Se corrigieron afirmaciones estáticas del dashboard para que reflejen umbral y filtros seleccionados.</li>
+      <li>Se añadieron dependencias faltantes del cuaderno (`ucimlrepo`, `matplotlib`, `seaborn`) y se precisaron instrucciones de instalación.</li>
+      <li>Se documentaron los límites de lo verificable localmente; se incorporaron los nombres proporcionados, sin inventar contribuciones, URL pública ni grabación.</li>
+    </ol>
+    <h2>Integrantes y contribuciones</h2>
+    <div class="callout pending">Los integrantes están identificados, pero la distribución real de tareas aún está pendiente de confirmación por el grupo.</div>
+    <table>
+      <thead><tr><th>Integrante</th><th>Contribución verificable que debe declarar el grupo</th></tr></thead>
+      <tbody>
+        <tr><td>Benjamín González</td><td>Pendiente de confirmar por el grupo.</td></tr>
+        <tr><td>Luis Herrera</td><td>Pendiente de confirmar por el grupo.</td></tr>
+        <tr><td>Rodrigo Manriquez</td><td>Pendiente de confirmar por el grupo.</td></tr>
+      </tbody>
+    </table>
+    <h2>Enlaces de entrega</h2>
+    <p>Dashboard público: <strong>pendiente de publicar y verificar</strong>.</p>
+    <p>Video de presentación (máximo 10 minutos): <strong>pendiente de grabar y compartir</strong>.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Anexo no evaluable</span></div>
+  </section>
+</body>
+</html>

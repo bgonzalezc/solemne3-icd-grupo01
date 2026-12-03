@@ -1,6 +1,10 @@
-streamlit
+streamlit>=1.68.0
 plotly
 pandas
 numpy
-scikit-learn
 joblib
+scikit-learn==1.9.1
+matplotlib
+seaborn
+ucimlrepo
+jupyter

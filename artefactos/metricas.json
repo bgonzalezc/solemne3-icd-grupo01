@@ -1,0 +1,66 @@
+{
+  "modelo": "Random Forest",
+  "umbral": 0.44012214614574136,
+  "recall_default": 0.691046658259773,
+  "f1_default": 0.5283200771270186,
+  "precision_default": 0.4276238782676551,
+  "roc_auc": 0.7841507148600819,
+  "recall_umbral_05": 0.6235813366960908,
+  "criterio_recall": 0.65,
+  "n_test": 7183,
+  "tasa_default_test": 0.22079910900737854,
+  "columnas_modelo": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "UTIL_CUPO",
+    "RATIO_PAGO",
+    "MESES_ATRASO",
+    "EDUCATION",
+    "MARRIAGE"
+  ],
+  "sklearn_version": "1.9.1",
+  "tabla_comparativa": [
+    {
+      "Modelo": "Línea base: árbol (prof. 3)",
+      "Recall (default)": 0.6551,
+      "F1 (default)": 0.5196,
+      "Precision (default)": 0.4306,
+      "ROC-AUC": 0.7663,
+      "F1 CV (entrenamiento)": 0.5113
+    },
+    {
+      "Modelo": "Reg. logística",
+      "Recall (default)": 0.5958,
+      "F1 (default)": 0.5278,
+      "Precision (default)": 0.4737,
+      "ROC-AUC": 0.7581,
+      "F1 CV (entrenamiento)": 0.5231
+    },
+    {
+      "Modelo": "Random Forest",
+      "Recall (default)": 0.6236,
+      "F1 (default)": 0.5449,
+      "Precision (default)": 0.4839,
+      "ROC-AUC": 0.7842,
+      "F1 CV (entrenamiento)": 0.5385
+    }
+  ]
+}
