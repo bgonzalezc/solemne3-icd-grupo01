@@ -4,7 +4,3 @@ pandas
 numpy
 joblib
 scikit-learn==1.9.1
-matplotlib
-seaborn
-ucimlrepo
-jupyter

@@ -16,7 +16,8 @@ Dashboard interactivo (Streamlit + Plotly) que comunica los resultados de un mod
 | `artefactos/` | `modelo.joblib`, `metricas.json`, `test_predicciones.csv` |
 | `informe.pdf` | Informe ejecutivo (5 páginas evaluables, más portada y anexo) |
 | `informe.html` | Fuente imprimible del informe |
-| `requirements.txt` | Dependencias |
+| `requirements.txt` | Dependencias de la aplicación |
+| `requirements-notebook.txt` | Dependencias del cuaderno (incluye las de la aplicación) |
 
 ## Publicación
 El repositorio del proyecto es [solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01). Para publicar cambios desde un clon actualizado:
@@ -53,12 +54,18 @@ python -m streamlit run app.py
 ```
 Se abre en http://localhost:8501.
 
+Para ejecutar el cuaderno, instala en el mismo entorno las dependencias adicionales:
+
+```powershell
+python -m pip install -r requirements-notebook.txt
+```
+
 > `modelo.joblib` fue guardado con scikit-learn **1.9.1** (`sklearn_version` en
 > `artefactos/metricas.json`). Instala las dependencias de este archivo para evitar incompatibilidades
 > al cargarlo. No cambies esa versión sin regenerar y verificar los artefactos.
 
 ## Regenerar los artefactos
-1. Instalar `requirements.txt` en un entorno limpio.
+1. Instalar `requirements-notebook.txt` en un entorno limpio.
 2. Abrir `notebooks/01_comprension_preparacion.ipynb` (Jupyter o Colab) y ejecutar todas las celdas de principio a fin. El cuaderno descarga el dataset desde UCI y necesita conexión a internet.
 3. Comprobar `artefactos/metricas.json` y usar la misma versión de scikit-learn indicada allí para ejecutar la app.
 
@@ -67,7 +74,7 @@ La carpeta actual no incluye una URL pública ni una grabación de la presentaci
 El informe incluye los integrantes informados en orden alfabético por apellido. Las contribuciones individuales, la URL pública y el video siguen pendientes; completar esos campos antes de entregar.
 
 ## Alcance del cuaderno
-`requirements.txt` incluye también Jupyter y las dependencias de análisis y gráficos del cuaderno (`ucimlrepo`, `matplotlib` y `seaborn`), además de las necesarias para la app.
+`requirements-notebook.txt` añade Jupyter y las dependencias de análisis y gráficos (`ucimlrepo`, `matplotlib` y `seaborn`) a las necesarias para la app.
 
 ## Formato del CSV para nuevos clientes
 Una fila por cliente con las columnas: `LIMIT_BAL, AGE, EDUCATION, MARRIAGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6,
