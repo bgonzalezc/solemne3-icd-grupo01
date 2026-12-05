@@ -1,11 +1,29 @@
 # Solemne III · Riesgo de morosidad en tarjetas de crédito (Grupo 1)
 
-Dashboard interactivo (Streamlit + Plotly) que comunica los resultados de un modelo de clasificación
-(Random Forest) entrenado con el dataset **Default of Credit Card Clients** de UCI (ID 350).
+## Descripción del proyecto
 
-- **Usuario:** Jefe de Riesgo Crediticio · **Decisión:** qué clientes entran a una campaña preventiva.
-- **Criterio de éxito:** Recall de la clase default ≥ 0,65 en el conjunto de prueba.
-- **Datos:** reales (no sintéticos), 2005, un banco de Taiwán. Semilla aleatoria = 1 (número de grupo).
+Este proyecto desarrolla una solución completa de ciencia de datos para anticipar el riesgo de morosidad de clientes de tarjetas de crédito. Usa el método **CRISP-DM**, el dataset real **Default of Credit Card Clients** de UCI (ID 350) y datos de un banco de Taiwán correspondientes a 2005.
+
+La meta es apoyar al Jefe de Riesgo Crediticio en la decisión de qué clientes incorporar a una campaña preventiva de renegociación antes del siguiente ciclo de facturación. El proyecto compara una línea base con modelos alternativos, conserva una prueba reservada y selecciona **Random Forest** como modelo final.
+
+- **Usuario:** Jefe de Riesgo Crediticio.
+- **Decisión:** priorizar clientes para una campaña preventiva, sin automatizar la aprobación o rechazo de crédito.
+- **Pregunta de negocio:** ¿qué clientes tienen mayor probabilidad de caer en default el próximo mes?
+- **Criterio de éxito:** Recall de la clase default ≥ 0,65 en el conjunto de prueba reservado.
+- **Modelo elegido:** Random Forest con umbral operativo 0,4401.
+- **Resultado:** Recall 0,691; precisión 0,428; F1 0,528; ROC-AUC 0,784 sobre 7.183 clientes de prueba.
+- **Datos:** reales, no sintéticos, con 30.000 registros y semilla aleatoria 1.
+- **Aplicación:** dashboard interactivo construido con Streamlit y Plotly.
+
+## Entregables y enlaces
+
+- **Repositorio en GitHub:** [bgonzalezc/solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01)
+- **Video de presentación:** [Ver presentación en Google Drive](https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk)
+- **Informe imprimible:** [`informe.html`](informe.html)
+- **Informe PDF:** [`informe.pdf`](informe.pdf)
+- **Cuaderno principal:** [`notebooks/01_comprension_preparacion.ipynb`](notebooks/01_comprension_preparacion.ipynb)
+- **Rúbrica:** [`Rúbrica_S17_IntroduccionCienciaDatos.pdf`](Rúbrica_S17_IntroduccionCienciaDatos.pdf)
+- **Taller:** [`Taller_S17_IntroduccionCienciaDatos.pdf`](Taller_S17_IntroduccionCienciaDatos.pdf)
 
 ## Contenido
 | Archivo | Descripción |
@@ -28,9 +46,7 @@ git commit -m "Describe los cambios"
 git push origin main
 ```
 
-No publiques los PDF de la rúbrica o del taller: no son necesarios para ejecutar el proyecto y se excluyen con `.gitignore`.
-
-La presentación debe durar como máximo 10 minutos y mostrar pregunta, método, hallazgo, utilidad, límites y dashboard; la rúbrica exige al menos un minuto de contenido por integrante. Graben y compartan el video por separado.
+La presentación debe durar como máximo 10 minutos y mostrar pregunta, método, hallazgo, utilidad, límites y dashboard; la rúbrica exige al menos un minuto de contenido sustantivo por integrante.
 
 Para desplegar el dashboard, inicia sesión en [Streamlit Community Cloud](https://share.streamlit.io), crea una app desde el repositorio, selecciona `main` y `app.py`, y pulsa **Deploy**. Abre la URL resultante en una ventana privada para comprobar que no pida credenciales, y compártela con el grupo. Antes de entregar, incorporen esa URL al informe y generen de nuevo el PDF.
 
@@ -69,9 +85,7 @@ python -m pip install -r requirements-notebook.txt
 2. Abrir `notebooks/01_comprension_preparacion.ipynb` (Jupyter o Colab) y ejecutar todas las celdas de principio a fin. El cuaderno descarga el dataset desde UCI y necesita conexión a internet.
 3. Comprobar `artefactos/metricas.json` y usar la misma versión de scikit-learn indicada allí para ejecutar la app.
 
-La carpeta actual no incluye una URL pública ni una grabación de la presentación. Esos entregables requieren publicación y coordinación del grupo; no se deben reemplazar por enlaces ficticios.
-
-El informe incluye los integrantes informados en orden alfabético por apellido. Las contribuciones individuales, la URL pública y el video siguen pendientes; completar esos campos antes de entregar.
+La carpeta actual no incluye una URL pública del dashboard desplegado. El video de la presentación sí está disponible en Google Drive y la fecha, integrantes y alcance están documentados en el informe. Antes de aplicar el modelo se requiere un piloto controlado, datos recientes, auditoría de equidad y aprobación humana.
 
 ## Alcance del cuaderno
 `requirements-notebook.txt` añade Jupyter y las dependencias de análisis y gráficos (`ucimlrepo`, `matplotlib` y `seaborn`) a las necesarias para la app.

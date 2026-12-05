@@ -221,7 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Course materials not required to run the project
-*brica_S17_IntroduccionCienciaDatos.pdf
-Taller_S17_IntroduccionCienciaDatos.pdf
