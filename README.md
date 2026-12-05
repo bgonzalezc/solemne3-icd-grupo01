@@ -1,96 +1,87 @@
-# Solemne III · Riesgo de morosidad en tarjetas de crédito (Grupo 1)
+# Solemne III · Riesgo de morosidad en tarjetas de crédito
 
-## Descripción del proyecto
+Proyecto grupal de Introducción a la Ciencia de Datos (Grupo 1), desarrollado con la metodología **CRISP-DM**. Analiza el conjunto real **Default of Credit Card Clients** (UCI Machine Learning Repository, ID 350), con 30.000 registros de un banco de Taiwán de 2005.
 
-Este proyecto desarrolla una solución completa de ciencia de datos para anticipar el riesgo de morosidad de clientes de tarjetas de crédito. Usa el método **CRISP-DM**, el dataset real **Default of Credit Card Clients** de UCI (ID 350) y datos de un banco de Taiwán correspondientes a 2005.
+## Objetivo y resultado
 
-La meta es apoyar al Jefe de Riesgo Crediticio en la decisión de qué clientes incorporar a una campaña preventiva de renegociación antes del siguiente ciclo de facturación. El proyecto compara una línea base con modelos alternativos, conserva una prueba reservada y selecciona **Random Forest** como modelo final.
+El proyecto busca apoyar al Jefe de Riesgo Crediticio para priorizar clientes en una campaña preventiva de renegociación antes del próximo ciclo de facturación. El modelo estima riesgo para apoyar la revisión humana; no automatiza decisiones crediticias.
 
-- **Usuario:** Jefe de Riesgo Crediticio.
-- **Decisión:** priorizar clientes para una campaña preventiva, sin automatizar la aprobación o rechazo de crédito.
-- **Pregunta de negocio:** ¿qué clientes tienen mayor probabilidad de caer en default el próximo mes?
-- **Criterio de éxito:** Recall de la clase default ≥ 0,65 en el conjunto de prueba reservado.
-- **Modelo elegido:** Random Forest con umbral operativo 0,4401.
-- **Resultado:** Recall 0,691; precisión 0,428; F1 0,528; ROC-AUC 0,784 sobre 7.183 clientes de prueba.
-- **Datos:** reales, no sintéticos, con 30.000 registros y semilla aleatoria 1.
-- **Aplicación:** dashboard interactivo construido con Streamlit y Plotly.
+- **Pregunta:** ¿qué clientes tienen mayor probabilidad de caer en default el próximo mes?
+- **Modelo seleccionado:** Random Forest; umbral operativo 0,4401.
+- **Criterio definido:** Recall de la clase default ≥ 0,65 en la prueba reservada.
+- **Resultado en prueba (7.183 clientes):** Recall 0,691; precisión 0,428; F1 0,528; ROC-AUC 0,784.
+- **Aplicación:** dashboard interactivo en Streamlit y Plotly, con controles de exploración, evaluación individual y carga de CSV.
+- **Datos y reproducibilidad:** datos reales, semilla aleatoria 1. Los datos son históricos y de una sola institución; se requieren datos actuales, validación temporal y evaluación de equidad antes de cualquier uso real.
 
-## Entregables y enlaces
+## Entregables
 
-- **Repositorio en GitHub:** [bgonzalezc/solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01)
-- **Video de presentación:** [Ver presentación en Google Drive](https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk)
-- **Informe imprimible:** [`informe.html`](informe.html)
-- **Informe PDF:** [`informe.pdf`](informe.pdf)
-- **Cuaderno principal:** [`notebooks/01_comprension_preparacion.ipynb`](notebooks/01_comprension_preparacion.ipynb)
-- **Rúbrica:** [`Rúbrica_S17_IntroduccionCienciaDatos.pdf`](Rúbrica_S17_IntroduccionCienciaDatos.pdf)
-- **Taller:** [`Taller_S17_IntroduccionCienciaDatos.pdf`](Taller_S17_IntroduccionCienciaDatos.pdf)
+- **Repositorio:** [bgonzalezc/solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01)
+- **Video de presentación:** [Ver en Google Drive](https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk)
+- **Informe:** [PDF](informe.pdf) · [fuente HTML](informe.html)
+- **Notebook CRISP-DM:** [01_comprension_preparacion.ipynb](notebooks/01_comprension_preparacion.ipynb)
+- **Material del curso:** [rúbrica](Rúbrica_S17_IntroduccionCienciaDatos.pdf) · [taller](Taller_S17_IntroduccionCienciaDatos.pdf)
 
-## Contenido
-| Archivo | Descripción |
+> El informe contiene cinco páginas evaluables, más portada y anexo. El dashboard aún no tiene una URL pública desplegada.
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
 |---|---|
-| `notebooks/01_comprension_preparacion.ipynb` | Cuaderno CRISP-DM completo (secciones 1 a 9); genera `features.py` y `artefactos/` |
-| `app.py` | Dashboard (3 controles de exploración, resultados en prueba, formulario y carga de CSV) |
-| `features.py` | Función `crear_variables` (3 variables derivadas), usada por el cuaderno y por la app |
-| `artefactos/` | `modelo.joblib`, `metricas.json`, `test_predicciones.csv` |
-| `informe.pdf` | Informe ejecutivo (5 páginas evaluables, más portada y anexo) |
-| `informe.html` | Fuente imprimible del informe |
-| `requirements.txt` | Dependencias de la aplicación |
-| `requirements-notebook.txt` | Dependencias del cuaderno (incluye las de la aplicación) |
+| `notebooks/01_comprension_preparacion.ipynb` | Análisis y flujo CRISP-DM; genera variables y artefactos del modelo. |
+| `app.py` | Dashboard Streamlit: métricas, gráficos, controles, formulario y carga CSV. |
+| `features.py` | Función compartida `crear_variables` para las variables derivadas. |
+| `artefactos/` | Modelo serializado, métricas y predicciones de prueba. |
+| `informe.html` / `informe.pdf` | Fuente imprimible e informe final. |
+| `requirements.txt` | Dependencias para ejecutar la aplicación. |
+| `requirements-notebook.txt` | Dependencias adicionales para ejecutar el notebook. |
 
-## Publicación
-El repositorio del proyecto es [solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01). Para publicar cambios desde un clon actualizado:
+## Ejecutar el dashboard localmente
+
+Requiere Python y conexión a internet para instalar dependencias.
+
+**Windows (PowerShell):**
 
 ```powershell
-git add -A
-git commit -m "Describe los cambios"
-git push origin main
-```
-
-La presentación debe durar como máximo 10 minutos y mostrar pregunta, método, hallazgo, utilidad, límites y dashboard; la rúbrica exige al menos un minuto de contenido sustantivo por integrante.
-
-Para desplegar el dashboard, inicia sesión en [Streamlit Community Cloud](https://share.streamlit.io), crea una app desde el repositorio, selecciona `main` y `app.py`, y pulsa **Deploy**. Abre la URL resultante en una ventana privada para comprobar que no pida credenciales, y compártela con el grupo. Antes de entregar, incorporen esa URL al informe y generen de nuevo el PDF.
-
-## Ejecutar localmente
-```bash
 python -m venv .venv
-```
-
-En Windows (PowerShell):
-```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-En macOS/Linux:
+**macOS / Linux:**
+
 ```bash
+python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
-Se abre en http://localhost:8501.
 
-Para ejecutar el cuaderno, instala en el mismo entorno las dependencias adicionales:
+La aplicación estará disponible en <http://localhost:8501>.
+
+Para ejecutar el notebook, instala en el mismo entorno sus dependencias adicionales:
 
 ```powershell
 python -m pip install -r requirements-notebook.txt
 ```
 
-> `modelo.joblib` fue guardado con scikit-learn **1.9.1** (`sklearn_version` en
-> `artefactos/metricas.json`). Instala las dependencias de este archivo para evitar incompatibilidades
-> al cargarlo. No cambies esa versión sin regenerar y verificar los artefactos.
+Abre `notebooks/01_comprension_preparacion.ipynb` en Jupyter y ejecuta las celdas en orden. El notebook descarga los datos desde UCI y necesita conexión a internet.
 
-## Regenerar los artefactos
-1. Instalar `requirements-notebook.txt` en un entorno limpio.
-2. Abrir `notebooks/01_comprension_preparacion.ipynb` (Jupyter o Colab) y ejecutar todas las celdas de principio a fin. El cuaderno descarga el dataset desde UCI y necesita conexión a internet.
-3. Comprobar `artefactos/metricas.json` y usar la misma versión de scikit-learn indicada allí para ejecutar la app.
+## Artefactos y versión del modelo
 
-La carpeta actual no incluye una URL pública del dashboard desplegado. El video de la presentación sí está disponible en Google Drive y la fecha, integrantes y alcance están documentados en el informe. Antes de aplicar el modelo se requiere un piloto controlado, datos recientes, auditoría de equidad y aprobación humana.
+El modelo guardado en `artefactos/modelo.joblib` fue serializado con **scikit-learn 1.9.1**. Esa versión está fijada en `requirements.txt`; consérvala al cargar el modelo. Si regeneras los artefactos, ejecuta el notebook completo y comprueba `artefactos/metricas.json`.
 
-## Alcance del cuaderno
-`requirements-notebook.txt` añade Jupyter y las dependencias de análisis y gráficos (`ucimlrepo`, `matplotlib` y `seaborn`) a las necesarias para la app.
+## Publicación del dashboard
 
-## Formato del CSV para nuevos clientes
-Una fila por cliente con las columnas: `LIMIT_BAL, AGE, EDUCATION, MARRIAGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6,
-BILL_AMT1..BILL_AMT6, PAY_AMT1..PAY_AMT6`. La app permite descargar una plantilla y muestra mensajes claros si faltan
-columnas o hay valores inválidos.
+El repositorio incluye la aplicación, pero no una URL pública del dashboard. Para publicarlo, crea una app en [Streamlit Community Cloud](https://share.streamlit.io) desde este repositorio, selecciona la rama `main` y el archivo `app.py`. Después, verifica que la URL funcione sin credenciales y actualiza este README y el informe con el enlace público.
+
+## Formato de CSV para clientes nuevos
+
+Una fila por cliente con las columnas:
+
+```text
+LIMIT_BAL, AGE, EDUCATION, MARRIAGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6,
+BILL_AMT1..BILL_AMT6, PAY_AMT1..PAY_AMT6
+```
+
+La aplicación permite descargar una plantilla y valida columnas, valores numéricos y rangos categóricos antes de predecir.
