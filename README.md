@@ -16,12 +16,13 @@ El proyecto busca apoyar al Jefe de Riesgo Crediticio para priorizar clientes en
 ## Entregables
 
 - **Repositorio:** [bgonzalezc/solemne3-icd-grupo01](https://github.com/bgonzalezc/solemne3-icd-grupo01)
+- **Aplicación web:** [Abrir dashboard en Streamlit](https://grupo01.streamlit.app/)
 - **Video de presentación:** [Ver en Google Drive](https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk)
 - **Informe:** [PDF](informe.pdf) · [fuente HTML](informe.html)
 - **Notebook CRISP-DM:** [01_comprension_preparacion.ipynb](notebooks/01_comprension_preparacion.ipynb)
 - **Material del curso:** [rúbrica](Rúbrica_S17_IntroduccionCienciaDatos.pdf) · [taller](Taller_S17_IntroduccionCienciaDatos.pdf)
 
-> El informe contiene cinco páginas evaluables, más portada y anexo. El dashboard aún no tiene una URL pública desplegada.
+> El informe contiene cinco páginas evaluables, más portada y anexo. Comprueba que el dashboard esté accesible sin credenciales al momento de la revisión.
 
 ## Estructura del repositorio
 
@@ -73,7 +74,7 @@ El modelo guardado en `artefactos/modelo.joblib` fue serializado con **scikit-le
 
 ## Publicación del dashboard
 
-El repositorio incluye la aplicación, pero no una URL pública del dashboard. Para publicarlo, crea una app en [Streamlit Community Cloud](https://share.streamlit.io) desde este repositorio, selecciona la rama `main` y el archivo `app.py`. Después, verifica que la URL funcione sin credenciales y actualiza este README y el informe con el enlace público.
+El dashboard está publicado en [grupo01.streamlit.app](https://grupo01.streamlit.app/). Verifica que la URL funcione sin credenciales durante la revisión. Si se reemplaza el despliegue, actualiza este README y la portada del informe con la nueva URL.
 
 ## Formato de CSV para clientes nuevos
 
