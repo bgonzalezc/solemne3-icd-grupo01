@@ -75,6 +75,29 @@
     .appendix ul, .appendix ol { margin: 0 0 2mm; }
     .appendix table { font-size: 8.5pt; margin: 1mm 0 2mm; }
     .appendix th, .appendix td { padding: 1mm 1.5mm; }
+    .prep-page { padding: 13mm 15mm; font-size: 9pt; line-height: 1.28; }
+    .prep-page h1 { font-size: 14pt; }
+    .prep-page h2 { margin: 3mm 0 1mm; font-size: 10.5pt; }
+    .prep-page h3 { margin: 2mm 0 1mm; font-size: 9.5pt; }
+    .prep-page p { margin-bottom: 1.5mm; }
+    .prep-page ul, .prep-page ol { margin: 0 0 2mm; }
+    .prep-page table { font-size: 7.3pt; margin: 1mm 0 2mm; }
+    .prep-page th, .prep-page td { padding: .8mm 1mm; }
+    .results-page { padding: 14mm 16mm; font-size: 9.5pt; line-height: 1.32; }
+    .results-page h1 { font-size: 15pt; }
+    .results-page h2 { margin: 4mm 0 1.5mm; font-size: 11pt; }
+    .results-page p { margin-bottom: 2mm; }
+    .results-page table { font-size: 8pt; margin: 1mm 0 2mm; }
+    .results-page th, .results-page td { padding: 1mm 1.2mm; }
+    .deploy-page { padding: 11mm 13mm; font-size: 8.5pt; line-height: 1.18; }
+    .deploy-page h1 { font-size: 13pt; }
+    .deploy-page h2 { margin: 2.5mm 0 1mm; font-size: 10pt; }
+    .deploy-page p { margin-bottom: 1.2mm; }
+    .deploy-page ol { margin: 0 0 1.5mm; }
+    .deploy-page li { margin-bottom: .5mm; }
+    .deploy-page table { font-size: 7.2pt; margin: 1mm 0 2mm; }
+    .deploy-page th, .deploy-page td { padding: .8mm 1mm; }
+    .deploy-page .footer { margin-top: 3mm; }
 
     @page { size: A4; margin: 0; }
     @media print {
@@ -97,7 +120,7 @@
       <p><strong>Decisión:</strong> priorizar clientes para una campaña preventiva de renegociación.</p>
       <p><strong>Datos:</strong> Default of Credit Card Clients · UCI ID 350 · Taiwán, 2005</p>
       <p><strong>Aplicación web:</strong> <a href="https://grupo01.streamlit.app/">grupo01.streamlit.app</a></p>
-      <p><strong>Integrantes:</strong> Benjamín González · Luis Herrera · Rodrigo Manriquez</p>
+      <p><strong>Integrantes:</strong> Benjamín González · Luis Herrera · Rodrigo Manríquez</p>
       <p><strong>Fecha:</strong> 3 de diciembre de 2026</p>
       <p><strong>Repositorio:</strong> <a href="https://github.com/bgonzalezc/solemne3-icd-grupo01">github.com/bgonzalezc/solemne3-icd-grupo01</a></p>
       <p><strong>Video:</strong> <a href="https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk">Presentación del proyecto en Google Drive</a></p>
@@ -106,7 +129,7 @@
 
   <section class="page">
     <h1>1. Problema y datos</h1>
-    <p class="pagenum">Página 1 de 6</p>
+    <p class="pagenum">Página 1 de 5</p>
 
     <p>No se busca automatizar una decisión crediticia: el modelo ordena una cartera para que el equipo de riesgo evalúe contactos preventivos.</p>
 
@@ -116,6 +139,7 @@
 
     <h2>Fuente y muestra</h2>
     <p>Se usaron 30.000 registros de clientes anonimizados de una entidad financiera de Taiwán, observados entre abril y septiembre de 2005. La etiqueta indica default del mes siguiente.</p>
+    <p class="small"><strong>Declaración de datos sintéticos: No.</strong> El conjunto proviene de registros reales anonimizados publicados en el <em>UCI Machine Learning Repository</em> (*Default of Credit Card Clients Dataset*, Yeh &amp; Lien, 2009), sin generación ni aumento artificial de registros.</p>
     <p>Se tomó una muestra estratificada del 80 % (24.000 filas) con semilla del grupo = 1. La proporción de default en el conjunto completo es 22,12 %. Se usaron 23 predictores originales más la etiqueta, excluyendo el identificador y también el género.</p>
 
     <h2>Calidad e interpretación exploratoria</h2>
@@ -129,24 +153,35 @@
       </tbody>
     </table>
     <p>Como señal exploratoria, la tasa de default crece marcadamente con los meses de atraso reciente (<code>PAY_0</code>), aunque las categorías de atraso muy alto tienen pocos casos y son inestables. La mediana del cupo es menor entre quienes incumplen (90.000 NT$ frente a 150.000 NT$).</p>
-    <p class="small">Evidencia detallada y gráficos exploratorios: cuaderno, sección 2, celdas 4–16. Fuente: UCI Machine Learning Repository, dataset 350.</p>
+    <p class="small">Evidencia detallada y gráficos exploratorios: cuaderno, secciones 1–2, celdas ejecutadas [3], [6] y [9]. Fuente: UCI Machine Learning Repository, dataset 350.</p>
 
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable</span></div>
   </section>
 
-  <section class="page">
+  <section class="page prep-page">
     <h1>2. Preparación y modelado</h1>
-    <p class="pagenum">Página 2 de 6</p>
+    <p class="pagenum">Página 2 de 5</p>
 
-    <p>La partición de prueba se preserva para medir generalización; los ajustes se deciden solo con entrenamiento.</p>
+    <p>La prueba queda reservada para medir generalización; selección y ajustes usan solo entrenamiento.</p>
+
+    <h2>Trazabilidad de las dimensiones</h2>
+    <table>
+      <thead><tr><th>Etapa / transformación</th><th>Registros</th><th>Columnas</th><th>Cambio</th></tr></thead>
+      <tbody>
+        <tr><td>Dataset UCI publicado (incluye ID)</td><td>30.000</td><td>25</td><td>23 predictores, ID y objetivo.</td></tr>
+        <tr><td>Matriz importada por la API UCI</td><td>30.000</td><td>24</td><td>23 predictores y objetivo; la API omite ID.</td></tr>
+        <tr><td>Muestra estratificada (80 %, seed=1)</td><td>24.000</td><td>24</td><td>Muestreo estratificado por objetivo.</td></tr>
+        <tr><td>Exclusión de <code>SEX</code></td><td>24.000</td><td>23</td><td>22 predictores y objetivo.</td></tr>
+        <tr><td>Deduplicación por predictores</td><td>23.942</td><td>23</td><td>Se quitan 58 perfiles repetidos.</td></tr>
+        <tr><td>División estratificada train / test</td><td>16.759 / 7.183</td><td>22</td><td>22 predictores; objetivo separado.</td></tr>
+        <tr><td>Ingeniería de características</td><td>16.759 / 7.183</td><td>25</td><td>Se agregan 3 variables derivadas.</td></tr>
+        <tr><td>Salida del preprocesador OHE</td><td>16.759 / 7.183</td><td>30</td><td>23 numéricas y 7 indicadores categóricos.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Tras la partición se cuentan predictores; <code>Y</code> queda aparte. El <code>OneHotEncoder</code> conserva las categorías. Evidencia: cuaderno, celdas ejecutadas [3], [6], [10] y [16].</p>
 
     <h2>Preparación</h2>
-    <ol>
-      <li>Se agrupan códigos no documentados de <code>EDUCATION</code> y <code>MARRIAGE</code> como "Otros"; se excluyen <code>ID</code> y <code>SEX</code> por falta de valor predictivo y por riesgo de uso discriminatorio.</li>
-      <li>Se eliminan duplicados según las variables predictoras antes de la división 70/30 estratificada por <code>Y</code> (<code>random_state=1</code>). El conjunto de prueba contiene 7.183 filas.</li>
-      <li>Se estandarizan variables numéricas y se codifican categorías con one-hot dentro de un <code>Pipeline</code>, ajustado solo en train y dentro de cada fold.</li>
-      <li>PCA necesita 8 componentes de 20 para explicar al menos 80 % de varianza; no se incorpora al modelo porque no mejora la comparación y reduce interpretabilidad.</li>
-    </ol>
+    <p>Se agrupan códigos no documentados de <code>EDUCATION</code> y <code>MARRIAGE</code> como "Otros"; se excluyen <code>ID</code> y <code>SEX</code> por falta de valor predictivo y por riesgo de discriminación directa. La partición 70/30 es estratificada (<code>random_state=1</code>). El Pipeline ajusta escalado y one-hot solo en los folds de entrenamiento. PCA requiere 8 de 20 componentes para explicar 83,2 %; no se incorpora al modelo final porque reduce interpretabilidad sin mejorar la selección.</p>
 
     <h2>Variables derivadas y evidencia de aporte</h2>
     <table>
@@ -157,30 +192,31 @@
         <tr><td><code>MESES_ATRASO</code></td><td>Número de los seis meses con atraso (<code>PAY_x &gt; 0</code>).</td></tr>
       </tbody>
     </table>
-    <p>El efecto total es modesto; <code>MESES_ATRASO</code> es la característica derivada más útil. Se mantienen las tres para la comparación y su evaluación queda documentada en el cuaderno.</p>
+    <p>El aporte total es modesto; <code>MESES_ATRASO</code> es la derivada más útil. Se mantienen las tres para comparación.</p>
 
-    <h2>Diseño de modelado</h2>
-    <h3>Alternativas comparadas</h3>
-    <ul>
-      <li>Línea base: árbol de decisión, profundidad 3.</li>
-      <li>Regresión logística balanceada, <code>C</code> ∈ {0,01; 0,1; 1; 10}.</li>
-      <li>Random Forest balanceado: 200 árboles; <code>max_depth</code> ∈ {6, 10, 14}; <code>min_samples_leaf</code> ∈ {10, 30, 60}.</li>
-    </ul>
-    <h3>Selección y prevención de fuga</h3>
-    <p>Validación cruzada estratificada de 5 folds en entrenamiento; <code>GridSearchCV</code> selecciona por F1. El umbral se elige con predicciones out-of-fold, nunca con la prueba. La verificación del cuaderno encuentra cero duplicados exactos entre train y test.</p>
-    <p class="small">Evidencia: cuaderno, secciones 3–4 y celdas 18–38. La conversación histórica que originó las variables no estaba disponible; no se reconstruye.</p>
+    <h2>Modelado y fuga de información</h2>
+    <p>Se comparan árbol de profundidad 3, regresión logística (<code>C</code> ∈ {0,01; 0,1; 1; 10}) y Random Forest (200 árboles; profundidad {6, 10, 14}; hoja mínima {10, 30, 60}). Se selecciona Random Forest por F1 CV = 0,5385. El umbral 0,4401 se fija con predicciones OOF de cinco folds.</p>
+    <table>
+      <thead><tr><th>Verificación de fuga</th><th>Respuesta y fundamento</th></tr></thead>
+      <tbody>
+        <tr><td>¿Hay predictores posteriores al objetivo (<code>t+1</code>)?</td><td><strong>No.</strong> Se usan historiales de pago y facturación hasta <code>t</code>.</td></tr>
+        <tr><td>¿Se ajustó el preprocesamiento antes de separar train/test?</td><td><strong>No.</strong> El Pipeline final ajusta escalado/OHE dentro de cada fold; el PCA exploratorio se ajustó solo con train ya separado.</td></tr>
+        <tr><td>¿Se usó test para elegir parámetros o umbral?</td><td><strong>No.</strong> GridSearch y umbral OOF usan train; test queda para evaluación final.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Evidencia: cuaderno, celdas ejecutadas [10]–[19]. Se encontraron 0 duplicados exactos entre train y test y 61 coincidencias parciales de perfil financiero (34 sin movimiento).</p>
 
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable</span></div>
   </section>
 
-  <section class="page">
+  <section class="page results-page">
     <h1>3. Evaluación técnica</h1>
-    <p class="pagenum">Página 3 de 6</p>
+    <p class="pagenum">Página 3 de 5</p>
 
     <p>Los resultados se calculan sobre la prueba reservada; el umbral operativo fue elegido solo con entrenamiento.</p>
 
     <p><strong>Modelo elegido:</strong> Random Forest (<code>max_depth=14</code>, <code>min_samples_leaf=10</code>, 200 árboles, <code>class_weight='balanced'</code>). En CV de entrenamiento obtiene el mejor F1 (0,539 frente a 0,523 de logística y 0,511 de la línea base).</p>
-    <p>Al umbral operativo elegido, el modelo final obtiene Recall 0,691 (criterio ≥ 0,65), precisión 0,428, F1 0,528 y ROC-AUC 0,784.</p>
+    <p>Al umbral operativo obtiene Recall 0,691 (criterio ≥ 0,65), precisión 0,428, F1 0,528, ROC-AUC 0,784 y PR-AUC (average precision) 0,567.</p>
 
     <h2>Comparación en prueba al umbral común 0,50</h2>
     <table>
@@ -193,23 +229,25 @@
     </table>
     <p>El modelo final mantiene Random Forest y mueve el umbral a <strong>0,4401</strong>, seleccionado para apuntar a Recall ≥ 0,67 en out-of-fold. En prueba, Recall sube a 0,691 y F1 baja a 0,528: el criterio se cumple, pero la mejora de Recall frente a la línea base es modesta.</p>
 
-    <h2>Resultado al umbral operativo (7.183 clientes)</h2>
+    <h2>Métricas por clase al umbral operativo (7.183 clientes)</h2>
     <table>
-      <thead><tr><th></th><th>Predice 0 (al corriente)</th><th>Predice 1 (default)</th></tr></thead>
+      <thead><tr><th>Clase / promedio</th><th>Precisión</th><th>Recall</th><th>F1</th><th>Soporte</th></tr></thead>
       <tbody>
-        <tr><th>Real 0 (al corriente)</th><td>4.130 verdaderos negativos</td><td>1.467 falsos positivos</td></tr>
-        <tr><th>Real 1 (default)</th><td>490 falsos negativos</td><td>1.096 verdaderos positivos</td></tr>
+        <tr><td>Clase 0 (al corriente)</td><td>0,894</td><td>0,738</td><td>0,808</td><td>5.597</td></tr>
+        <tr><td>Clase 1 (default)</td><td>0,428</td><td>0,691</td><td>0,528</td><td>1.586</td></tr>
+        <tr><td>Promedio macro</td><td>0,661</td><td>0,714</td><td>0,668</td><td>7.183</td></tr>
+        <tr><td>Promedio ponderado</td><td>0,791</td><td>0,728</td><td>0,747</td><td>7.183</td></tr>
       </tbody>
     </table>
-    <p><strong>Lectura operativa:</strong> se detecta el 69,1 % de los defaults; entre las alertas, 42,8 % cae realmente en default, frente a una tasa base de 22,1 %. Unas 57 de cada 100 alertas son falsos positivos, por lo que hay que medir capacidad y costo de contacto.</p>
-    <p class="small">Evidencia: <code>artefactos/metricas.json</code>, <code>artefactos/test_predicciones.csv</code> y cuaderno, secciones 5–6. Métricas recalculadas desde el artefacto reservado.</p>
+    <p><strong>Matriz de confusión:</strong> TN 4.130, FP 1.467, FN 490 y TP 1.096. Se detecta el 69,1 % de los defaults; el 42,8 % de alertas corresponde a default, frente a una tasa base de 22,1 %.</p>
+    <p class="small">Evidencia: cuaderno, celda ejecutada [20] (comparación), [21] (informe por clase y matriz), [22] (importancia por permutación). PR-AUC calculada sobre probabilidades de prueba reservada.</p>
 
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable</span></div>
   </section>
 
   <section class="page">
     <h1>4. Evaluación del problema</h1>
-    <p class="pagenum">Página 4 de 6</p>
+    <p class="pagenum">Página 4 de 5</p>
 
     <p>La salida debe apoyar una decisión humana y una intervención de bajo riesgo para el cliente.</p>
 
@@ -236,48 +274,32 @@
 
     <h2>Información adicional necesaria</h2>
     <p>Antes de aplicar: datos actuales del banco, estabilidad por segmento y periodo, costos de falsos positivos/falsos negativos, auditoría de equidad, revisión legal y resultado del piloto controlado. Sin ello, el modelo es evidencia académica, no una política de crédito lista para producción.</p>
-    <p class="small">Evidencia: cuaderno, secciones 6–7; matriz de confusión y tasas por <code>PAY_0</code> en celdas citadas allí.</p>
+    <p class="small">Evidencia: cuaderno, sección 6, celda ejecutada [23]; sección 7, celdas [9] (tasa por <code>PAY_0</code>), [21] (métricas y matriz) y [22] (importancia por permutación).</p>
 
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable</span></div>
   </section>
 
-  <section class="page">
+  <section class="page deploy-page">
     <h1>5. Dashboard y despliegue</h1>
-    <p class="pagenum">Página 5 de 6</p>
+    <p class="pagenum">Página 5 de 5</p>
 
-    <p>La aplicación comunica desempeño y permite ensayar cómo cambia la priorización según umbral y características de cartera.</p>
-
-    <h2>Controles de exploración</h2>
-    <ol>
-      <li>Umbral de probabilidad para marcar clientes.</li>
-      <li>Estado de pago reciente (<code>PAY_0</code>).</li>
-      <li>Rango de cupo (<code>LIMIT_BAL</code>).</li>
-    </ol>
-    <p>Recall, precisión, F1, ROC-AUC, matriz de confusión y gráficos se recalculan para la selección visible. El texto de hallazgo también usa esa selección.</p>
+    <p>El dashboard explora la priorización por umbral, estado de pago reciente (<code>PAY_0</code>) y rango de cupo (<code>LIMIT_BAL</code>); métricas, gráficos y hallazgo se recalculan para la selección visible.</p>
 
     <h2>Evaluar clientes</h2>
-    <p>El formulario permite ingresar un cliente; la carga CSV procesa varias filas y ofrece una plantilla. Se validan columnas obligatorias, datos numéricos y rangos categóricos antes de predecir. Las variables derivadas se calculan con la misma función <code>crear_variables</code> usada por el cuaderno.</p>
+    <p>El formulario procesa un cliente y la carga CSV permite evaluar varias filas con plantilla. Se validan columnas, valores numéricos y rangos categóricos; las variables derivadas usan <code>crear_variables</code>, compartida con el cuaderno.</p>
 
     <h2>Verificación local</h2>
     <table>
       <thead><tr><th>Comprobación</th><th>Resultado en este entorno</th></tr></thead>
       <tbody>
         <tr><td>Sintaxis de <code>app.py</code> y <code>features.py</code></td><td>Compilación Python sin errores.</td></tr>
-        <tr><td>Inicio del dashboard</td><td>Streamlit inició y respondió HTTP 200 en localhost.</td></tr>
-        <tr><td>Modelo serializado</td><td>Carga y predicción disponibles; el entorno de revisión usa scikit-learn 1.8.0, distinto del 1.9.1 con que se serializó. La versión fijada en dependencias debe respetarse al reinstalar.</td></tr>
-        <tr><td>Dashboard público</td><td>Disponible en <a href="https://grupo01.streamlit.app/">grupo01.streamlit.app</a>; comprobar el acceso sin credenciales durante la revisión.</td></tr>
-        <tr><td>Presentación grabada</td><td>Video disponible en <a href="https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk">Google Drive</a>. Debe verificarse que cumple 10 minutos y al menos un minuto sustantivo por integrante.</td></tr>
-        <tr><td>Repositorio del proyecto</td><td><a href="https://github.com/bgonzalezc/solemne3-icd-grupo01">GitHub · solemne3-icd-grupo01</a></td></tr>
+        <tr><td>Inicio local</td><td>Streamlit respondió HTTP 200; modelo serializado cargó y predijo con scikit-learn 1.9.1, fijado en dependencias.</td></tr>
+        <tr><td>Entregables enlazados</td><td><a href="https://grupo01.streamlit.app/">Dashboard</a> (verificar acceso público), <a href="https://drive.google.com/file/d/1LHQuJBNyX5-9SMa12WR4y2ZXZtuCHweV/view?usp=drivesdk">video</a> (verificar duración y participación) y <a href="https://github.com/bgonzalezc/solemne3-icd-grupo01">repositorio</a>.</td></tr>
       </tbody>
     </table>
 
     <h2>Reproducibilidad y siguientes pasos</h2>
-    <ol>
-      <li>Instalar <code>requirements.txt</code> en un entorno limpio de Python.</li>
-      <li>Ejecutar el dashboard con <code>python -m streamlit run app.py</code>.</li>
-      <li>Para regenerar artefactos, ejecutar el cuaderno completo con conexión a UCI y conservar la misma versión de scikit-learn.</li>
-      <li>Publicar la app, probar su URL sin credenciales y añadirla al informe; grabar una demostración que muestre pregunta, método, hallazgo, utilidad y límites.</li>
-    </ol>
+    <p>Instalar <code>requirements.txt</code>, iniciar con <code>python -m streamlit run app.py</code> y ejecutar el cuaderno completo (requiere conexión a UCI) para regenerar artefactos. Antes de la entrega, comprobar el acceso público y que el video muestre pregunta, método, hallazgo, utilidad, límites y la participación exigida.</p>
     <p class="small">Referencias: UCI Machine Learning Repository, <em>Default of Credit Card Clients</em>, ID 350; Yeh, I.-C. &amp; Lien, C.-H. (2009), <em>Expert Systems with Applications</em>, 36(2), 2473–2480. Material técnico: <code>README.md</code>, <code>app.py</code>, cuaderno y artefactos incluidos en la carpeta.</p>
 
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Informe evaluable</span></div>
@@ -315,6 +337,65 @@
     </table>
     <p><strong>Verificación humana.</strong> Las observaciones fueron contrastadas manualmente con el código y los artefactos ejecutables; las tres decisiones quedaron registradas en la sección 8 del cuaderno y se implementaron solo los cambios comprobables. La IA no sustituyó la revisión del equipo. El modelo no debe aplicarse automáticamente: antes de uso requiere piloto controlado, datos recientes, auditoría de equidad y aprobación humana.</p>
     <p class="small"><strong>Limitación de evidencia:</strong> no se atribuye la propuesta histórica de variables derivadas a una marca o transcripción inexistente. El repositorio, el video y el dashboard se enlazan con las URL proporcionadas; la disponibilidad sin credenciales debe comprobarse durante la revisión.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Anexo no evaluable</span></div>
+  </section>
+
+  <section class="page appendix">
+    <h1>Anexo B · Preguntas CRISP-DM y respuestas</h1>
+    <p class="pagenum">Anexo no evaluable · Fases 1–4</p>
+
+    <h2>Fase 1 · Comprensión del negocio</h2>
+    <ol>
+      <li><strong>¿Qué criterios comerciales definen el éxito?</strong> Detectar anticipadamente clientes con riesgo de impago el mes siguiente; el criterio técnico previo al modelado es Recall de default ≥ 0,65 en la prueba reservada.</li>
+      <li><strong>¿Con qué datos se cuenta y qué restricciones existen?</strong> 30.000 registros históricos anonimizados, con seis meses de comportamiento y sin datos externos de ingresos. Se excluye género del uso predictivo por riesgo de discriminación.</li>
+      <li><strong>¿Cuál es el objetivo técnico y cómo se medirá?</strong> Clasificar default del mes siguiente (Y=1) frente a pago al día (Y=0), priorizando Recall y reportando F1, precisión y ROC-AUC.</li>
+    </ol>
+
+    <h2>Fase 2 · Comprensión de los datos</h2>
+    <ol>
+      <li><strong>¿Los datos contienen las variables necesarias?</strong> Sí: estados de pago, facturas y pagos de seis meses, vinculados directamente al comportamiento de pago; no hay información socioeconómica externa.</li>
+      <li><strong>¿Cómo se distribuyen las variables y hay desbalance o códigos fuera de rango?</strong> La clase default representa 22,12 %; <code>EDUCATION</code> y <code>MARRIAGE</code> contienen códigos no documentados que se agrupan como "Otros".</li>
+      <li><strong>¿Hay faltantes, duplicados o atípicos?</strong> No hay valores nulos; hay duplicados y valores extremos en montos. Los montos extremos se conservan por considerarse observaciones reales.</li>
+    </ol>
+
+    <h2>Fase 3 · Preparación de los datos</h2>
+    <ol>
+      <li><strong>¿Qué datos se seleccionan o descartan y por qué?</strong> Se descartan ID (no predictivo) y SEX (no necesario y potencialmente discriminatorio); se mantienen 22 predictores originales.</li>
+      <li><strong>¿Qué problemas de calidad se corrigen?</strong> Se deduplican perfiles antes de la partición y se agrupan códigos no documentados; no se imputan valores ni se eliminan atípicos.</li>
+      <li><strong>¿Qué atributos o transformaciones se construyen?</strong> Se crean <code>UTIL_CUPO</code>, <code>RATIO_PAGO</code> y <code>MESES_ATRASO</code>; categorías se codifican con one-hot y las numéricas se escalan dentro del Pipeline.</li>
+    </ol>
+
+    <h2>Fase 4 · Modelado</h2>
+    <ol>
+      <li><strong>¿Qué técnica se usa y por qué?</strong> Clasificación binaria supervisada; se comparan árbol base, regresión logística y Random Forest. Se selecciona Random Forest por mayor F1 medio en validación cruzada (0,5385).</li>
+      <li><strong>¿Cómo se evalúa sin sesgar el resultado?</strong> División estratificada 70/30 con semilla 1; validación cruzada estratificada de cinco folds solo en entrenamiento. Test se reserva para informar el resultado final.</li>
+      <li><strong>¿Qué parámetros se ajustan y cómo se elige?</strong> GridSearchCV optimiza F1 de default con Recall secundario; el umbral operativo se calcula con predicciones out-of-fold, nunca con el test.</li>
+    </ol>
+    <p class="small">Respuestas contrastadas con las secciones 1–4 del cuaderno ejecutado y las métricas guardadas en <code>artefactos/metricas.json</code>.</p>
+    <div class="footer"><span>Solemne III · Grupo 1</span><span>Anexo no evaluable</span></div>
+  </section>
+
+  <section class="page appendix">
+    <h1>Anexo C · Contribuciones del equipo</h1>
+    <p class="pagenum">Anexo no evaluable · Contribuciones declaradas por el equipo</p>
+    <table>
+      <thead><tr><th>Integrante y rol</th><th>Contribuciones y evidencia en los entregables</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Benjamín González</strong><br>Dirección de proyecto y liderazgo técnico</td>
+          <td>Coordinó el trabajo bajo CRISP-DM, definió el caso de uso para Riesgo y el criterio previo de Recall ≥ 0,65. Participó en la arquitectura de validación con Pipeline y en la calibración OOF que fijó el umbral 0,4401; la Regresión Logística se evaluó como candidata y Random Forest resultó el modelo seleccionado. Consolidó la aplicación Streamlit (controles, predicción individual y carga CSV), el despliegue enlazado, las dependencias y el informe. Evidencia: secciones 1–5 del informe, cuaderno, <code>app.py</code>, <code>features.py</code>, <code>requirements.txt</code> y artefactos.</td>
+        </tr>
+        <tr>
+          <td><strong>Luis Herrera</strong><br>Datos y preprocesamiento</td>
+          <td>Revisó la ficha y calidad del dataset UCI, generó la muestra estratificada de 24.000 registros, analizó atípicos con IQR y agrupó códigos no documentados de <code>EDUCATION</code> y <code>MARRIAGE</code>. Tras excluir <code>SEX</code>, se quitaron 58 perfiles repetidos (23.942 filas); se realizó la partición de 16.759 train y 7.183 test. Documentó PCA (8 de 20 componentes para 83,2 %) y las dimensiones de las transformaciones. Las variables derivadas implementadas son utilización factura/cupo acotada, ratio de pagos sobre facturas positivas y conteo de meses con atraso. Evidencia: secciones 1–2 del informe y secciones 2–3 del cuaderno.</td>
+        </tr>
+        <tr>
+          <td><strong>Rodrigo Manríquez</strong><br>Evaluación, ética y validación</td>
+          <td>Participó en la validación estratificada de cinco folds y comparación de modelos; documentó métricas por clase, matriz de confusión y evaluación sobre las 7.183 filas de prueba. Desarrolló el análisis de falsas alarmas, variables proxy y límites de generalización, además de la propuesta de piloto controlado con revisión humana. Contrastó observaciones de la revisión asistida por IA con código y artefactos, registrando el prompt, decisiones y verificaciones. Evidencia: secciones 3–5 del informe, Anexo A y secciones 4–8 del cuaderno.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small">Las funciones asignadas reflejan la declaración del equipo; las métricas y cifras técnicas se contrastaron con el cuaderno y los artefactos. Las discrepancias numéricas se reemplazaron por los resultados comprobados.</p>
     <div class="footer"><span>Solemne III · Grupo 1</span><span>Anexo no evaluable</span></div>
   </section>
 </body>

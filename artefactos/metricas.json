@@ -1,10 +1,11 @@
 {
   "modelo": "Random Forest",
-  "umbral": 0.44012214614574124,
+  "umbral": 0.44012214614574136,
   "recall_default": 0.691046658259773,
   "f1_default": 0.5283200771270186,
   "precision_default": 0.4276238782676551,
   "roc_auc": 0.7841507148600819,
+  "pr_auc": 0.5667597576352275,
   "recall_umbral_05": 0.6235813366960908,
   "criterio_recall": 0.65,
   "n_test": 7183,

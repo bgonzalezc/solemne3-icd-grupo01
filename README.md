@@ -22,7 +22,7 @@ El proyecto busca apoyar al Jefe de Riesgo Crediticio para priorizar clientes en
 - **Notebook CRISP-DM:** [01_comprension_preparacion.ipynb](notebooks/01_comprension_preparacion.ipynb)
 - **Material del curso:** [rúbrica](Rúbrica_S17_IntroduccionCienciaDatos.pdf) · [taller](Taller_S17_IntroduccionCienciaDatos.pdf)
 
-> El informe contiene cinco páginas evaluables, más portada y anexo. Comprueba que el dashboard esté accesible sin credenciales al momento de la revisión.
+> El informe contiene cinco páginas evaluables, más portada y anexos A–C. Comprueba que el dashboard esté accesible sin credenciales al momento de la revisión.
 
 ## Estructura del repositorio
 
